@@ -150,6 +150,13 @@ grubox-dark-fantasy-cursors/
 
 ---
 
+## Hoja de ruta / Roadmap
+
+- **ES:** Este proyecto se mantendrá activo: el plan es implementar todos los modelos presentados, además de seguir puliendo y expandiendo los cursores de cada set para cubrir por completo todas las necesidades del sistema.
+- **EN:** This project is actively maintained: the plan is to implement all showcased models, and to keep polishing and expanding every set to cover all system cursor needs.
+
+---
+
 ## Licencia / License
 
 [MIT](LICENSE) — © 2026 Juan Perdomo.
