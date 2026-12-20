@@ -1,8 +1,8 @@
 # Proceso Creativo y Registro de QA / Creative Process & QA Log
 
-> **ES:** Reconstrucción de la evolución visual, técnica y de control de calidad de **grubox-dark-fantasy-cursors** a partir de los documentos originales en [`docs/cursores/`](cursores/).
+> **ES:** Reconstrucción de la evolución visual, técnica y de control de calidad de **gruvbox-dark-fantasy-cursors** a partir de los documentos originales en [`docs/cursores/`](cursores/).
 >
-> **EN:** Reconstruction of the visual, technical, and QA evolution of **grubox-dark-fantasy-cursors** from the original source reports in [`docs/cursores/`](cursores/).
+> **EN:** Reconstruction of the visual, technical, and QA evolution of **gruvbox-dark-fantasy-cursors** from the original source reports in [`docs/cursores/`](cursores/).
 
 Fuentes originales / Source reports:
 - [`Informe de Diseño y Especificaciones — Cursores Dark Fantasy Gruvbox.pdf`](cursores/Informe%20de%20Dise%C3%B1o%20y%20Especificaciones%20%E2%80%94%20Cursores%20Dark%20Fantasy%20Gruvbox.pdf)

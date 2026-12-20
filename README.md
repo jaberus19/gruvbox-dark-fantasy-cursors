@@ -1,4 +1,4 @@
-# grubox-dark-fantasy-cursors
+# gruvbox-dark-fantasy-cursors
 
 > **ES:** Generador en Rust puro (sin dependencias externas) para compilar e instalar una suite de **4 temas de cursores X11** con estética *Dark Fantasy* (*Adeptus Mechanicus* y *Dark Lord*) adaptada a la paleta cálida **Gruvbox Dark** (`#2b211b`, `#ebdbb2`, `#c64600`) en Alpine Linux + XFCE.
 >
@@ -75,7 +75,7 @@ doas apk add rust cargo librsvg xcursorgen
 > **EN:** `src/main.rs` uses `$HOME/cursor-gen-gruvbox` as its build directory (`build/`). If you clone elsewhere, adjust `project_dir` in `main()`.
 
 ```sh
-git clone https://github.com/jaberus19/grubox-dark-fantasy-cursors.git ~/cursor-gen-gruvbox
+git clone git@github.com:jaberus19/gruvbox-dark-fantasy-cursors.git ~/cursor-gen-gruvbox
 cd ~/cursor-gen-gruvbox
 ```
 
@@ -130,7 +130,7 @@ cursor-theme-size=32
 ## Estructura / Structure
 
 ```text
-grubox-dark-fantasy-cursors/
+gruvbox-dark-fantasy-cursors/
 ├── Cargo.toml                  # Sin dependencias externas / Zero dependencies
 ├── Cargo.lock
 ├── LICENSE                     # MIT (Juan Perdomo, 2026)
