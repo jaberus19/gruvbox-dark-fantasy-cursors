@@ -1,0 +1,16 @@
+# Rust build artifacts
+/target/
+
+# Generated cursor build artifacts (reproducible via `cargo run --release`)
+/build/
+
+# Temporary / backup / OS files
+*.tmp
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Do NOT ignore docs/ or docs/cursores/
+!docs/
+!docs/**
