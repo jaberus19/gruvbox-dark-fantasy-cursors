@@ -1,16 +1,16 @@
-# Rust build artifacts
+# Artefactos de compilación de Rust / Rust build artifacts
 /target/
 
-# Generated cursor build artifacts (reproducible via `cargo run --release`)
+# Artefactos generados (reproducibles con `cargo run --release`) / Generated cursor artifacts
 /build/
 
-# Temporary / backup / OS files
+# Archivos temporales, respaldos y metadatos del SO / Temp, backup & OS files
 *.tmp
 *.swp
 *.swo
 *~
 .DS_Store
 
-# Do NOT ignore docs/ or docs/cursores/
+# NO ignorar docs/ ni docs/cursores/ / Do NOT ignore docs/ or docs/cursores/
 !docs/
 !docs/**

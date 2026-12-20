@@ -1,9 +1,14 @@
+//! Generador de cursores X11 (Dark Fantasy × Gruvbox Dark) sin dependencias externas.
+//! Zero-dependency X11 cursor generator (Dark Fantasy × Gruvbox Dark).
+//! Genera / Generates: 4 temas, 64 SVGs, 512 PNGs (20..48 px), 64 Xcur, 216 symlinks.
+
 use std::env;
 use std::fs;
 use std::os::unix::fs::symlink;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
+/// Identificadores de los 4 temas / Identifiers for the 4 cursor themes.
 #[derive(Clone, Copy)]
 enum ThemeId {
     MechanicusWoodAmber,
@@ -12,23 +17,26 @@ enum ThemeId {
     MechanicusBronzeEmerald,
 }
 
+/// Metadatos para `index.theme` y carpeta de salida / Metadata for `index.theme` and output dir.
 struct ThemeSpec {
     id: ThemeId,
     name: &'static str,
     comment: &'static str,
 }
 
+/// Tipo de punto activo (hotspot) escalado al tamaño S / Hotspot kind scaled to size S.
 #[derive(Clone, Copy)]
 enum HotspotKind {
-    /// Pointer tip: (round(2.5 * S / 32.0), round(2.5 * S / 32.0)) -> (5, 5) in 64x64
+    /// Punta de flecha / Pointer tip: round(2.5 * S / 32.0) -> (5, 5) en 64x64
     LeftPtr,
-    /// Sword/dagger blade tip: (round(3.0 * S / 32.0), round(3.0 * S / 32.0)) -> (6, 6) in 64x64
+    /// Punta de espada o daga / Sword or dagger tip: round(3.0 * S / 32.0) -> (6, 6) en 64x64
     SwordTip,
-    /// Exact center: (S / 2, S / 2) -> (32, 32) in 64x64
+    /// Centro exacto / Exact center: (S / 2, S / 2) -> (32, 32) en 64x64
     Center,
 }
 
 impl HotspotKind {
+    /// Calcula coordenadas `(x, y)` dentro de `0..size-1` / Computes clamped `(x, y)` coords.
     fn coords(self, size: u32) -> (u32, u32) {
         let max_coord = (size - 1) as f64;
         match self {
@@ -48,12 +56,14 @@ impl HotspotKind {
     }
 }
 
+/// Definición de un cursor / Single cursor definition (name, hotspot, SVG markup).
 struct CursorDef {
     name: &'static str,
     hotspot: HotspotKind,
     svg: String,
 }
 
+/// Envuelve el cuerpo SVG en un lienzo 64x64 / Wraps SVG body in a 64x64 canvas.
 fn svg_wrap(body: &str) -> String {
     format!(
         r##"<?xml version="1.0" encoding="UTF-8"?>
@@ -2930,6 +2940,7 @@ fn run_cmd(program: &str, args: &[&str]) -> Result<(), String> {
     Ok(())
 }
 
+/// Crea o reemplaza un symlink de forma segura / Force-creates or replaces a symlink.
 fn create_symlink_force(target: &str, link_path: &Path) -> Result<(), String> {
     if link_path.exists() || link_path.symlink_metadata().is_ok() {
         fs::remove_file(link_path)
@@ -2944,6 +2955,8 @@ fn create_symlink_force(target: &str, link_path: &Path) -> Result<(), String> {
     })
 }
 
+/// Compila un tema completo: SVG -> PNG (8 tamaños) -> Xcursor + symlinks.
+/// Builds a full theme: SVG -> PNG (8 sizes) -> Xcursor binaries + symlinks.
 fn generate_theme(theme: &ThemeSpec, build_root: &Path, icons_root: &Path) -> Result<(), String> {
     let theme_build = build_root.join(theme.name);
     let svg_dir = theme_build.join("svg");
@@ -3093,6 +3106,8 @@ fn generate_theme(theme: &ThemeSpec, build_root: &Path, icons_root: &Path) -> Re
     Ok(())
 }
 
+/// Punto de entrada: compila los 4 temas en `~/cursor-gen-gruvbox/build` y los instala en `~/.local/share/icons`.
+/// Entry point: builds all 4 themes under `~/cursor-gen-gruvbox/build` and installs them to `~/.local/share/icons`.
 fn main() {
     let home = env::var("HOME").expect("HOME environment variable not set");
     let project_dir = PathBuf::from(&home).join("cursor-gen-gruvbox");

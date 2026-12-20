@@ -1,104 +1,103 @@
-# cursor-gen-gruvbox
+# grubox-dark-fantasy-cursors
 
-> **English summary:** A zero-dependency Rust generator that builds a suite of **4 Dark Fantasy × Gruvbox Dark X11 cursor themes** (*Warhammer 40k Mechanicus* and *Dark Lord / Dungeons*) for Alpine Linux + XFCE. It produces **64 unique SVGs** (`viewBox="0 0 64 64"`), **512 rasterized PNGs** across 8 sizes (`20–48 px`), **64 Xcursor binaries**, and **216 verified X11/GTK symlinks** with zero fallback to Adwaita.
+> **ES:** Generador en Rust puro (sin dependencias externas) para compilar e instalar una suite de **4 temas de cursores X11** con estética *Dark Fantasy* (*Adeptus Mechanicus* y *Dark Lord*) adaptada a la paleta cálida **Gruvbox Dark** (`#2b211b`, `#ebdbb2`, `#c64600`) en Alpine Linux + XFCE.
+>
+> **EN:** Zero-dependency Rust generator that builds and installs a suite of **4 Dark Fantasy X11 cursor themes** (*Adeptus Mechanicus* and *Dark Lord*) tailored to the warm **Gruvbox Dark** palette (`#2b211b`, `#ebdbb2`, `#c64600`) for Alpine Linux + XFCE.
 
-Generador en **Rust puro** (sin dependencias externas en `Cargo.toml`) para compilar e instalar una suite de **4 temas de cursores X11** con estética *Dark Fantasy* (Adeptus Mechanicus y Dark Lord) adaptada a la paleta cálida **Gruvbox Dark** (`#2b211b`, `#ebdbb2`, `#c64600`) en Alpine Linux + XFCE.
-
-Para conocer la historia completa, las 8 iteraciones conceptuales, las decisiones de descarte y los hallazgos de QA, consulta **[docs/PROCESO_CREATIVO.md](docs/PROCESO_CREATIVO.md)**.
+Historia completa / Full history: **[docs/PROCESO_CREATIVO.md](docs/PROCESO_CREATIVO.md)**
 
 ---
 
-## Vista previa visual
+## Vista previa visual / Visual preview
 
-### Fase 1 — 20 diseños base (5 estados × 4 temas)
+### Fase 1 — 20 diseños base (5 estados × 4 temas) / Phase 1 — 20 base designs
 
-![Referencia oficial base](docs/cursores/cursors2.jpeg)
+![Referencia oficial base / Official base reference](docs/cursores/cursors2.jpeg)
 
-### Fase 2 — Cursores de sistema y redimensionado de bordes
+### Fase 2 — Cursores de sistema y bordes / Phase 2 — System & edge resize cursors
 
-| Cursores de sistema (`ns/ew/nwse/nesw-resize`, `zoom-in/out`, `not-allowed`) | Redimensionado de bordes (`top/bottom/left/right_side`) |
+| Sistema / System (`ns/ew/nwse/nesw-resize`, `zoom-in/out`, `not-allowed`) | Bordes / Edge resizes (`top/bottom/left/right_side`) |
 | :---: | :---: |
-| ![Cursores de sistema](docs/cursores/cursors-system.jpeg) | ![Redimensionado de bordes](docs/cursores/cursors-resizes.jpeg) |
+| ![Cursores de sistema / System cursors](docs/cursores/cursors-system.jpeg) | ![Redimensionado de bordes / Edge resize cursors](docs/cursores/cursors-resizes.jpeg) |
 
 ---
 
-## Qué incluye la suite
+## Qué incluye la suite / What's included
 
-| Métrica | Fase 1 (Base) | Fase 2 (Sistema y Bordes) | Total Consolidado |
+| Métrica / Metric | Fase 1 / Phase 1 (Base) | Fase 2 / Phase 2 (System & Edges) | Total |
 | :--- | :---: | :---: | :---: |
-| **Temas X11** | 4 sets | 4 sets | **4 temas** |
-| **Diseños SVG únicos** (`viewBox="0 0 64 64"`) | 20 (5 × 4) | 44 (11 × 4) | **64 SVGs únicos** |
-| **PNGs rasterizados** (`20..48 px`) | 160 PNGs | 352 PNGs | **512 PNGs** |
-| **Binarios Xcursor** | 20 binarios | 44 binarios | **64 binarios Xcur** |
-| **Symlinks X11/GTK** | 112 (28 × 4) | 104 (26 × 4) | **216 symlinks** (54 × 4) |
+| **Temas X11 / X11 themes** | 4 sets | 4 sets | **4 temas / themes** |
+| **SVGs únicos / Unique SVGs** (`viewBox="0 0 64 64"`) | 20 (5 × 4) | 44 (11 × 4) | **64 SVGs** |
+| **PNGs rasterizados / Rasterized PNGs** (`20..48 px`) | 160 PNGs | 352 PNGs | **512 PNGs** |
+| **Binarios Xcursor / Xcursor binaries** | 20 | 44 | **64** |
+| **Symlinks X11/GTK** | 112 (28 × 4) | 104 (26 × 4) | **216** (54 × 4) |
 
-- **8 tamaños nativos**: `20`, `24`, `28`, `32`, `36`, `40`, `44` y `48 px`.
-- **4 temas incluidos**:
-  1. `Mechanicus-Wood-Amber` — *Adeptus Mechanicus* en madera oscura, latón/crema y ámbar tostado.
-  2. `DarkLord-Wood-Amber` — *Dark Lord / Dungeons* en madera oscura, crema y brasas ámbar.
-  3. `DarkLord-Iron-Crimson` — *Grimdark Forge* en hierro oxidado oscuro, acero y rojo carmesí.
-  4. `Mechanicus-Bronze-Emerald` — *Ancient Relic* en bronce envejecido, oro antiguo y plasma verde jade/esmeralda.
-- **Cobertura completa de cursores** (16 piezas base por tema + 54 symlinks por tema): `left_ptr`, `watch`, `hand2`, `xterm`, `fleur`, `ns-resize`, `ew-resize`, `nwse-resize`, `nesw-resize`, `zoom-in`, `zoom-out`, `not-allowed`, `bottom_side`, `top_side`, `left_side`, `right_side` y sus alias estándar X11/GTK (`default`, `pointer`, `text`, `move`, `grab`, `grabbing`, `sb_h_double_arrow`, `sb_v_double_arrow`, `s-resize`, `n-resize`, `w-resize`, `e-resize`, `no-drop`, etc.).
+- **8 tamaños nativos / 8 native sizes**: `20`, `24`, `28`, `32`, `36`, `40`, `44`, `48 px`.
+- **4 temas / 4 themes**:
+  1. `Mechanicus-Wood-Amber` — *Adeptus Mechanicus* en madera oscura, latón/crema y ámbar tostado / dark wood, brass/cream & toasted amber.
+  2. `DarkLord-Wood-Amber` — *Dark Lord / Dungeons* en madera oscura, crema y brasas ámbar / dark wood, cream & blazing amber.
+  3. `DarkLord-Iron-Crimson` — *Grimdark Forge* en hierro oxidado oscuro, acero y rojo carmesí / dark iron, steel & crimson.
+  4. `Mechanicus-Bronze-Emerald` — *Ancient Relic* en bronce envejecido, oro antiguo y plasma verde jade/esmeralda / aged bronze, antique gold & emerald plasma.
+- **Cobertura / Coverage**: `left_ptr`, `watch`, `hand2`, `xterm`, `fleur`, `ns-resize`, `ew-resize`, `nwse-resize`, `nesw-resize`, `zoom-in`, `zoom-out`, `not-allowed`, `bottom_side`, `top_side`, `left_side`, `right_side` y sus alias X11/GTK / plus standard X11/GTK aliases (`default`, `pointer`, `text`, `move`, `grab`, `grabbing`, `sb_h_double_arrow`, `sb_v_double_arrow`, `s-resize`, `n-resize`, `w-resize`, `e-resize`, `no-drop`, etc.).
 
 ---
 
-## Paletas de color exactas
+## Paletas de color exactas / Exact color palettes
 
-| Tema | Base / Sombra | Contorno / Metal | Acento Principal | Acento Brillante |
+| Tema / Theme | Base / Sombra (Base / Shadow) | Contorno / Metal (Outline / Metal) | Acento Principal (Primary Accent) | Acento Brillante (Bright Accent) |
 | :--- | :--- | :--- | :--- | :--- |
-| **Mechanicus-Wood-Amber** | `#2b211b` (madera oscura) | `#ebdbb2` (crema) / `#b58338` (latón) | `#c64600` (ámbar tostado) | `#fabd2f` (dorado latón) |
-| **DarkLord-Wood-Amber** | `#2b211b` (madera oscura) | `#ebdbb2` (crema) | `#c64600` (ámbar tostado) | `#fabd2f` (brasa dorada) |
-| **DarkLord-Iron-Crimson** | `#1a1614` (hollín) | `#595553` (hierro oscuro) / `#9c9894` (acero claro) / `#e3e0dc` (filo) | `#cc241d` (carmesí profundo) | `#fb4934` (rojo vivo láser) |
-| **Mechanicus-Bronze-Emerald** | `#1e1b16` (bronce oscuro) | `#d79921` (oro / bronce antiguo) | `#8ec07c` (verde jade) | `#b8bb26` (verde esmeralda) |
+| **Mechanicus-Wood-Amber** | `#2b211b` | `#ebdbb2` / `#b58338` | `#c64600` | `#fabd2f` |
+| **DarkLord-Wood-Amber** | `#2b211b` | `#ebdbb2` | `#c64600` | `#fabd2f` |
+| **DarkLord-Iron-Crimson** | `#1a1614` | `#595553` / `#9c9894` / `#e3e0dc` | `#cc241d` | `#fb4934` |
+| **Mechanicus-Bronze-Emerald** | `#1e1b16` | `#d79921` | `#8ec07c` | `#b8bb26` |
 
 ---
 
-## Requisitos
+## Requisitos / Requirements
 
-- **Rust** (`cargo`, `rustc`, edición 2021 — sin crates externos).
-- **`rsvg-convert`** (paquete `librsvg` en Alpine Linux).
-- **`xcursorgen`** (compilador nativo de cursores X11).
-
-En **Alpine Linux**:
+- **Rust** (`cargo`, `rustc`, edition 2021 — sin crates externos / zero external crates).
+- **`rsvg-convert`** (`librsvg` en Alpine Linux / on Alpine Linux).
+- **`xcursorgen`** (compilador nativo de cursores X11 / native X11 cursor compiler).
 
 ```sh
+# Alpine Linux
 doas apk add rust cargo librsvg xcursorgen
 ```
 
-*(En otras distribuciones usa tu gestor de paquetes: `apt`, `pacman`, `dnf`, etc.)*
-
 ---
 
-## Compilación e instalación
+## Compilación e instalación / Build & install
 
-### 1. Clonar el repositorio
+### 1. Clonar / Clone
 
-> **Nota:** `src/main.rs` utiliza `$HOME/cursor-gen-gruvbox` como directorio del proyecto (`build/`), así que conviene clonarlo en `~/cursor-gen-gruvbox`.
+> **ES:** `src/main.rs` usa `$HOME/cursor-gen-gruvbox` como directorio de compilación (`build/`). Si clonas en otra ruta, ajusta `project_dir` en `main()`.
+>
+> **EN:** `src/main.rs` uses `$HOME/cursor-gen-gruvbox` as its build directory (`build/`). If you clone elsewhere, adjust `project_dir` in `main()`.
 
 ```sh
-git clone https://github.com/jaberus19/cursor-gen-gruvbox.git ~/cursor-gen-gruvbox
+git clone https://github.com/jaberus19/grubox-dark-fantasy-cursors.git ~/cursor-gen-gruvbox
 cd ~/cursor-gen-gruvbox
 ```
 
-### 2. Compilar e instalar a nivel de usuario (`~/.local/share/icons/`)
+### 2. Usuario / User install (`~/.local/share/icons/`)
 
-Al ejecutar el binario compilado, se generan los 64 SVGs, 512 PNGs y 64 binarios Xcursor en `build/`, y los 4 temas se instalan automáticamente en `~/.local/share/icons/`:
+Genera los 64 SVGs, 512 PNGs y 64 binarios Xcursor en `build/` e instala los 4 sets en `~/.local/share/icons/` / Generates all 64 SVGs, 512 PNGs, and 64 Xcursor binaries under `build/` and installs all 4 sets into `~/.local/share/icons/`:
 
 ```sh
 cargo build --release
 ./target/release/cursor-gen-gruvbox
 ```
 
-Para activar uno en **XFCE**, abre *Configuración → Ratón y panel táctil → Tema* y elige cualquiera de los 4 sets (por ejemplo `DarkLord-Wood-Amber` a `32 px` o `38 px`), o vía terminal:
+Activar en XFCE / Enable in XFCE:
 
 ```sh
 xfconf-query -c xsettings -p /Gtk/CursorThemeName -s "DarkLord-Wood-Amber"
 xfconf-query -c xsettings -p /Gtk/CursorThemeSize -s 32
 ```
 
-### 3. Instalación global (`/usr/share/icons/`) para LightDM
+### 3. Global para LightDM / System-wide for LightDM (`/usr/share/icons/`)
 
-Para que `lightdm-gtk-greeter` también utilice los cursores en la pantalla de inicio de sesión, copia los 4 sets a `/usr/share/icons/` con permisos globales de lectura (quitando el bit `setgid` si estaba presente):
+Copia los 4 sets con permisos de lectura global y sin bit `setgid` / Copy all 4 sets with world-readable permissions and without the `setgid` bit:
 
 ```sh
 doas cp -r \
@@ -119,7 +118,7 @@ doas chmod -R a+rX,go-w,g-s \
   /usr/share/icons/Mechanicus-Bronze-Emerald
 ```
 
-Luego en `/etc/lightdm/lightdm-gtk-greeter.conf` bajo `[greeter]`:
+En `/etc/lightdm/lightdm-gtk-greeter.conf` bajo `[greeter]`:
 
 ```ini
 cursor-theme-name=DarkLord-Wood-Amber
@@ -128,19 +127,19 @@ cursor-theme-size=32
 
 ---
 
-## Estructura del repositorio
+## Estructura / Structure
 
 ```text
-cursor-gen-gruvbox/
-├── Cargo.toml                  # Sin dependencias externas
+grubox-dark-fantasy-cursors/
+├── Cargo.toml                  # Sin dependencias externas / Zero dependencies
 ├── Cargo.lock
-├── LICENSE                     # Licencia MIT (Juan Perdomo, 2026)
-├── README.md
+├── LICENSE                     # MIT (Juan Perdomo, 2026)
+├── README.md                   # Guía bilingüe / Bilingual guide
 ├── src/
-│   └── main.rs                 # Generador SVG → PNG → Xcursor (64 funciones SVG)
+│   └── main.rs                 # Generador SVG → PNG → Xcursor (64 SVGs)
 └── docs/
-    ├── PROCESO_CREATIVO.md     # Historia completa, 8 iteraciones, Fases 1-2 y QA
-    └── cursores/               # Informes PDF y hojas de referencia originales
+    ├── PROCESO_CREATIVO.md     # Historia y QA bilingüe / Creative process & QA
+    └── cursores/               # PDFs y hojas de referencia / Source PDFs & sheets
         ├── Informe de Diseño y Especificaciones — Cursores Dark Fantasy Gruvbox.pdf
         ├── Informe Técnico y de Diseño — Cursores Dark Fantasy Gruvbox.pdf
         ├── cursors.jpeg
@@ -151,13 +150,6 @@ cursor-gen-gruvbox/
 
 ---
 
-## Documentación adicional
+## Licencia / License
 
-- **[Proceso creativo y registro de QA](docs/PROCESO_CREATIVO.md)**
-- Informes originales en PDF dentro de [`docs/cursores/`](docs/cursores/)
-
----
-
-## Licencia
-
-Distribuido bajo la licencia [MIT](LICENSE) — © 2026 Juan Perdomo.
+[MIT](LICENSE) — © 2026 Juan Perdomo.
