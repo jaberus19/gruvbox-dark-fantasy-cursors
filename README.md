@@ -4,21 +4,31 @@
 >
 > **EN:** Zero-dependency Rust generator that builds and installs a suite of **4 Dark Fantasy X11 cursor themes** (*Adeptus Mechanicus* and *Dark Lord*) tailored to the warm **Gruvbox Dark** palette (`#2b211b`, `#ebdbb2`, `#c64600`) for Alpine Linux + XFCE.
 
-Historia completa / Full history: **[docs/PROCESO_CREATIVO.md](docs/PROCESO_CREATIVO.md)**
+Índice de documentación / Documentation index: **[docs/README.md](docs/README.md)** · Proceso creativo / Creative process: **[docs/PROCESO_CREATIVO.md](docs/PROCESO_CREATIVO.md)** · Diseños descartados / Discarded designs: **[docs/cursores/descartados/README.md](docs/cursores/descartados/README.md)**
 
 ---
 
-## Vista previa visual / Visual preview
+## Vistas previas reales / Real rendered previews
 
-### Fase 1 — 20 diseños base (5 estados × 4 temas) / Phase 1 — 20 base designs
+Hojas de contacto generadas directamente desde los PNGs reales compilados (`build/<tema>/png/*_48.png`) sobre fondo oscuro y claro / Contact sheets generated directly from the real compiled PNGs (`build/<theme>/png/*_48.png`) over dark and light swatches:
 
-![Referencia oficial base / Official base reference](docs/cursores/cursors2.jpeg)
-
-### Fase 2 — Cursores de sistema y bordes / Phase 2 — System & edge resize cursors
-
-| Sistema / System (`ns/ew/nwse/nesw-resize`, `zoom-in/out`, `not-allowed`) | Bordes / Edge resizes (`top/bottom/left/right_side`) |
+| `Mechanicus-Wood-Amber` | `DarkLord-Wood-Amber` |
 | :---: | :---: |
-| ![Cursores de sistema / System cursors](docs/cursores/cursors-system.jpeg) | ![Redimensionado de bordes / Edge resize cursors](docs/cursores/cursors-resizes.jpeg) |
+| ![Mechanicus-Wood-Amber real preview](docs/previews/Mechanicus-Wood-Amber.png) | ![DarkLord-Wood-Amber real preview](docs/previews/DarkLord-Wood-Amber.png) |
+
+| `DarkLord-Iron-Crimson` | `Mechanicus-Bronze-Emerald` |
+| :---: | :---: |
+| ![DarkLord-Iron-Crimson real preview](docs/previews/DarkLord-Iron-Crimson.png) | ![Mechanicus-Bronze-Emerald real preview](docs/previews/Mechanicus-Bronze-Emerald.png) |
+
+---
+
+## Arte conceptual y láminas de referencia / Concept art & reference sheets
+
+| Fase 1 — Base (20) | Fase 2 — Sistema / System | Fase 2 — Bordes / Edges |
+| :---: | :---: | :---: |
+| ![cursors2](docs/cursores/cursors2.jpeg) | ![cursors-system](docs/cursores/cursors-system.jpeg) | ![cursors-resizes](docs/cursores/cursors-resizes.jpeg) |
+
+Para ver las 8 iteraciones previas y los diseños descartados (*Hollow Knight: The Nail*, *Albion: Cursed Gauntlet*, *Variante D: Cybernetic Plasma*), consulta **[docs/cursores/descartados/README.md](docs/cursores/descartados/README.md)**.
 
 ---
 
@@ -97,7 +107,33 @@ xfconf-query -c xsettings -p /Gtk/CursorThemeSize -s 32
 
 ### 3. Global para LightDM / System-wide for LightDM (`/usr/share/icons/`)
 
-Copia los 4 sets con permisos de lectura global y sin bit `setgid` / Copy all 4 sets with world-readable permissions and without the `setgid` bit:
+#### Guía genérica paso a paso (sin depender de `doas`/`sudo`) / Generic step-by-step guide
+
+Ejecuta estos pasos con privilegios de administrador (`root`, `sudo`, `doas`, o pídele a tu agente que los adapte a tu distribución) / Run these steps with administrator privileges (`root`, `sudo`, `doas`, or ask your agent to adapt them to your distro):
+
+1. **Copiar los temas al directorio global `/usr/share/icons/` / Copy themes to `/usr/share/icons/`**
+   - *Por qué / Why:* LightDM se ejecuta como un usuario del sistema (`lightdm`) y no tiene acceso a `~/.local/share/icons/` dentro de tu carpeta personal.
+   ```sh
+   cp -r ~/.local/share/icons/<TEMA> /usr/share/icons/
+   ```
+2. **Asignar propietario `root:root` / Set owner to `root:root`**
+   - *Por qué / Why:* Los recursos compartidos del sistema deben pertenecer a `root` por seguridad y coherencia.
+   ```sh
+   chown -R root:root /usr/share/icons/<TEMA>
+   ```
+3. **Ajustar permisos de lectura global y quitar `setgid` / Fix world-readable permissions and clear `setgid`**
+   - *Por qué / Why:* `a+rX` permite que `lightdm` lea archivos y recorra directorios, `go-w` evita escritura por otros usuarios y `g-s` limpia el bit `setgid` heredado del directorio `home`.
+   ```sh
+   chmod -R a+rX,go-w,g-s /usr/share/icons/<TEMA>
+   ```
+4. **Configurar `/etc/lightdm/lightdm-gtk-greeter.conf` bajo `[greeter]` / Update the greeter config**
+   - *Por qué / Why:* Indica al greeter qué tema de cursor y qué tamaño cargar antes de iniciar tu sesión.
+   ```ini
+   cursor-theme-name=DarkLord-Wood-Amber
+   cursor-theme-size=32
+   ```
+
+#### Referencia real en Alpine Linux (con `doas`) / Real Alpine Linux reference (with `doas`)
 
 ```sh
 doas cp -r \
@@ -118,13 +154,6 @@ doas chmod -R a+rX,go-w,g-s \
   /usr/share/icons/Mechanicus-Bronze-Emerald
 ```
 
-En `/etc/lightdm/lightdm-gtk-greeter.conf` bajo `[greeter]`:
-
-```ini
-cursor-theme-name=DarkLord-Wood-Amber
-cursor-theme-size=32
-```
-
 ---
 
 ## Estructura / Structure
@@ -138,10 +167,11 @@ gruvbox-dark-fantasy-cursors/
 ├── src/
 │   └── main.rs                 # Generador SVG → PNG → Xcursor (64 SVGs)
 └── docs/
+    ├── README.md               # Índice de documentación / Docs index
     ├── PROCESO_CREATIVO.md     # Historia y QA bilingüe / Creative process & QA
-    └── cursores/               # PDFs y hojas de referencia / Source PDFs & sheets
-        ├── Informe de Diseño y Especificaciones — Cursores Dark Fantasy Gruvbox.pdf
-        ├── Informe Técnico y de Diseño — Cursores Dark Fantasy Gruvbox.pdf
+    ├── previews/               # 4 hojas de contacto reales / Real rendered previews
+    └── cursores/               # PDFs, referencias y diseños descartados
+        ├── descartados/        # Iteraciones 1–8 y conceptos por expandir (16/set)
         ├── cursors.jpeg
         ├── cursors2.jpeg
         ├── cursors-system.jpeg
@@ -152,8 +182,8 @@ gruvbox-dark-fantasy-cursors/
 
 ## Hoja de ruta / Roadmap
 
-- **ES:** Este proyecto se mantendrá activo: el plan es implementar todos los modelos presentados, además de seguir puliendo y expandiendo los cursores de cada set para cubrir por completo todas las necesidades del sistema.
-- **EN:** This project is actively maintained: the plan is to implement all showcased models, and to keep polishing and expanding every set to cover all system cursor needs.
+- **ES:** Este proyecto se mantendrá activo: el plan es implementar y expandir todos los modelos presentados y descartados hasta que cada set alcance los 16 cursores completos, además de seguir puliendo los existentes para cubrir todas las necesidades del sistema.
+- **EN:** This project is actively maintained: the plan is to implement and expand all showcased and previously discarded models until every set reaches a full 16-cursor suite, while continuing to polish existing cursors for full system coverage.
 
 ---
 
